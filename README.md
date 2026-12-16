@@ -29,7 +29,7 @@ specyfikacja kamery MFC: **[docs/Hyundai_99211-GI010_CANFD_specyfikacja.md](docs
 ## Sprzęt
 
 * **Seeed Studio XIAO ESP32-C5** (ESP32-C5, RISC-V @ 240 MHz, 8 MB flash, 8 MB PSRAM, Wi-Fi 6),
-* 2 × transceiver CAN-FD **1051** (TJA1051, zasilane 5 V) — jeden na każdy kanał magistrali.
+* 2 × moduł transceivera CAN-FD **CAN Pal (1051)** — jeden na każdy kanał magistrali.
 
 | funkcja | GPIO XIAO | pin płytki |
 |---|---|---|
@@ -41,30 +41,35 @@ specyfikacja kamery MFC: **[docs/Hyundai_99211-GI010_CANFD_specyfikacja.md](docs
 
 ## Schemat połączeń
 
-![Schemat połączeń mostka](docs/wiring.png)
+Statyczny obrazek: [docs/wiring.svg](docs/wiring.svg) (SVG) / [docs/wiring.png](docs/wiring.png) (PNG).
+Wersja **interaktywna** (klikasz sieć/przewód, podświetla się): [docs/schemat.html](docs/schemat.html) —
+uruchamiana lokalnie w przeglądarce lub przez GitHub Pages:
+`https://marcelkantor.github.io/ioniq5-canfd-bridge/schemat.html`.
+
+![Schemat połączeń mostka](docs/wiring.svg)
 
 | połączenie | szczegóły |
 |---|---|
-| zasilanie | **+12 V** (auto) → moduł **DC-DC 12 V→5 V** (IN/GND; w miejsce LM7805), wyjście 5 V → **VBUS (5 V)** XIAO **oraz Vcc obu modułów transceiverów** |
-| masa | GND wspólne: GND auta, GND DC-DC, **GND XIAO**, GND CAN1, GND CAN2 |
-| **CAN1** (magistrala „AutoL") | **TX ← D0 (GPIO1)**, **RX → D1 (GPIO0)** |
-| **CAN2** (magistrala „ADAS") | **TX ← D4 (GPIO23)**, **RX → D5 (GPIO24)** |
-| 3V3 XIAO | nieużywane |
-| terminacja | zworka **120 Ω** na każdym module (H ON/OFF), CANH/CANL do magistrły auta |
+| zasilanie 12 V | **+12 V** (auto) → **IN** modułu DC‑DC 12 V→5 V **oraz** do górnego złącza śrubowego (magistrala „Auto") i dolnego (+12 V na kamerę ADAS) |
+| 5 V | wyjście **EX** DC‑DC → **VBUS (5 V)** XIAO |
+| 3V3 | **3V3** XIAO → **Vcc obu modułów CAN Pal** (1051) |
+| masa | GND wspólne: GND auta, przetwornica, **GND XIAO**, oba moduły CAN, oba złącza śrubowe |
+| **CAN1** („Auto") | **TX ← D0 (GPIO1)**, **RX → D1 (GPIO0)** |
+| **CAN2** („ADAS") | **TX ← D4 (GPIO23)**, **RX → D5 (GPIO24)** |
+| magistrale | CAN H / CAN L → górne złącze (Auto) i dolne (kamera ADAS), terminacja **120 Ω** na każdym module (SLNT) |
 
 ```
- +12V ──► DC-DC 12V→5V ──► 5V ──┬──► XIAO VBUS (5V)
- (auto)    IN / GND              ├──► CAN1 Vcc
-                                 └──► CAN2 Vcc
+ +12V ──┬─► DC-DC 12V→5V ──► 5V ──► XIAO VBUS (5V)
+ (auto) └─► złącze górne (Auto) i dolne (ADAS) +12V
+ XIAO 3V3 ──► Vcc CAN1 i CAN2
  GND (auto) ──┬── XIAO GND ──┬── CAN1 GND
               └── DC-DC GND  └── CAN2 GND
 
- XIAO ESP32-C5          CAN1 transceiver          CAN2 transceiver
+ XIAO ESP32-C5          CAN1 (Auto)               CAN2 (ADAS)
    D0 (GPIO1) ── TX ──► TX                            TX ◄── D4 (GPIO23)
    D1 (GPIO0) ◄── RX ── RX                            RX ──► D5 (GPIO24)
 ```
 
-Transceivery na schemacie to moduły **1051** (TJA1051, zasilane 5 V) z jumperem terminacji 120 Ω.
 Uwaga: złącze **U.FL** (zewnętrzna antena) powinno być wpięte. Płytka ma ładowarkę LiPo
 (SGM40567) — **nie zasilać przez pin 3V3_OUT** (to wyjście). Przy zasilaniu z 12 V przez USB
 używać sprawnego źródła 5 V (ESP pobiera w piku ~350 mA).

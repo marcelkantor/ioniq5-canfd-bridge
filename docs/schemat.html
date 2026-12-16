@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Schemat PCB – XIAO ESP32-C5 + 2x CAN Pal</title>
+<style>
+  body { margin:0; background:#14171c; color:#e2e8f0; font-family:system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; padding:12px; }
+  .bar { max-width:1100px; width:100%; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; }
+  button { background:#1e232a; color:#e2e8f0; border:1px solid #333b48; padding:6px 11px; border-radius:6px; cursor:pointer; font-size:13px; }
+  button:hover { border-color:#64748b; }
+  button.active { background:#2563eb; border-color:#3b82f6; font-weight:600; }
+  .box { max-width:1100px; width:100%; background:#181c22; border:1px solid #2b323d; border-radius:10px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.5); }
+  svg { width:100%; height:auto; display:block; }
+  .w { fill:none; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; cursor:pointer; transition:opacity .2s, stroke-width .2s; }
+  .w.dim { opacity:0.12; }
+  .w.hi { stroke-width:5.5; filter:drop-shadow(0 0 5px currentColor); }
+  .tip { max-width:1100px; width:100%; margin-top:8px; padding:9px 14px; background:#1e232a; border:1px solid #2b323d; border-radius:6px; font-size:13px; color:#94a3b8; }
+  .tip b { color:#f8fafc; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div style="font-weight:700;font-size:15px">Schemat połączeń: XIAO ESP32-C5 + DC-DC 5V + 2× CAN Pal</div>
+  <div class="btns" id="btns">
+    <button class="active" data-n="ALL">Wszystkie</button>
+    <button data-n="12V" style="border-left:4px solid #ef4444">+12V (Auto i ADAS)</button>
+    <button data-n="5V" style="border-left:4px solid #f97316">+5V (EX→VBUS)</button>
+    <button data-n="3V3" style="border-left:4px solid #fb923c">+3V3 Logika</button>
+    <button data-n="GND" style="border-left:4px solid #34d399">GND Masa</button>
+    <button data-n="CAN1_MCU" style="border-left:4px solid #60a5fa">CAN1 TX/RX</button>
+    <button data-n="CAN2_MCU" style="border-left:4px solid #f472b6">CAN2 TX/RX</button>
+    <button data-n="BUS1" style="border-left:4px solid #38bdf8">Magistrala Auto</button>
+    <button data-n="BUS2" style="border-left:4px solid #4ade80">Magistrala ADAS</button>
+  </div>
+</div>
+
+<div class="box">
+<svg viewBox="0 0 1100 620" xmlns="http://w3.org">
+  <defs>
+    <pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0V25" fill="none" stroke="#222730" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="620" fill="url(#g)"/>
+
+  <!-- ŚCIEŻKI (WIRES) -->
+  <!-- +12V (czerwony: górne złącze śrubowe <-> przetwornica IN <-> dolne złącze śrubowe ADAS) -->
+  <path class="w" data-n="12V" data-t="+12V: Zasilanie z auta (górne złącze) → Pin IN przetwornicy DC-DC oraz wyjście +12V na kamerę ADAS (dolne złącze)" d="M 118 242 L 118 583 L 945 583 M 880 583 L 880 34 L 945 34" stroke="#ef4444"/>
+
+  <!-- +5V EX -> VBUS (pomarańczowy) -->
+  <path class="w" data-n="5V" data-t="+5V: Wyjście EX przetwornicy → Pin VBUS (5V) XIAO ESP32-C5" d="M 182 242 L 182 256 L 208 256 L 208 148 L 235 148" stroke="#f97316"/>
+
+  <!-- +3V3 Logika (jasny pomarańcz) -->
+  <path class="w" data-n="3V3" data-t="+3V3: Wyjście 3V3 XIAO → Zasilanie Vcc obu modułów CAN Pal" d="M 235 256 L 222 256 L 222 68 L 418 68 L 418 518 L 642 518 L 642 496 M 642 518 L 615 518 L 615 296 L 642 296 L 642 276" stroke="#fb923c"/>
+
+  <!-- GND Masa (miętowy/zielony) -->
+  <path class="w" data-n="GND" data-t="GND: Wspólna masa przetwornicy, XIAO, obu modułów CAN oraz obu złączy śrubowych" d="M 150 242 L 150 563 L 945 563 M 150 280 L 195 280 L 195 202 L 235 202 M 570 563 L 570 532 L 674 532 L 674 496 M 570 532 L 570 308 L 674 308 L 674 276 M 895 563 L 895 54 L 945 54" stroke="#34d399"/>
+
+  <!-- CAN 1 Auto TX/RX -->
+  <path class="w" data-n="CAN1_MCU" data-t="CAN1_TX: XIAO D0 (GPIO1) → CAN 1 Auto TX" d="M 405 148 L 452 148 L 452 308 L 738 308 L 738 276" stroke="#60a5fa"/>
+  <path class="w" data-n="CAN1_MCU" data-t="CAN1_RX: XIAO D1 (GPIO0) ← CAN 1 Auto RX" d="M 405 202 L 485 202 L 485 296 L 706 296 L 706 276" stroke="#a78bfa"/>
+
+  <!-- CAN 2 ADAS TX/RX -->
+  <path class="w" data-n="CAN2_MCU" data-t="CAN2_TX: XIAO D4 (GPIO23) → CAN 2 ADAS TX" d="M 405 364 L 595 364 L 595 520 L 738 520 L 738 496" stroke="#4ade80"/>
+  <path class="w" data-n="CAN2_MCU" data-t="CAN2_RX: XIAO D5 (GPIO24) ← CAN 2 ADAS RX" d="M 405 418 L 535 418 L 535 508 L 706 508 L 706 496" stroke="#f472b6"/>
+
+  <!-- Magistrala CAN 1 (niebieski) -> Złącze górne -->
+  <path class="w" data-n="BUS1" data-t="Magistrala CAN 1 (Auto): CAN H oraz CAN L → Górne złącze śrubowe" d="M 805 182 L 915 182 L 915 74 L 945 74 M 830 245 L 930 245 L 930 94 L 945 94" stroke="#38bdf8"/>
+
+  <!-- Magistrala CAN 2 (zielony) -> Złącze dolne -->
+  <path class="w" data-n="BUS2" data-t="Magistrala CAN 2 (Kamera ADAS): CAN H oraz CAN L → Dolne złącze śrubowe" d="M 805 402 L 930 402 L 930 523 L 945 523 M 830 465 L 915 465 L 915 543 L 945 543" stroke="#4ade80"/>
+
+  <!-- WĘZŁY ROZGAŁĘZIEŃ (KROPKI POŁĄCZEŃ) -->
+  <circle cx="880" cy="583" r="4.5" fill="#ef4444"/>
+  <circle cx="895" cy="563" r="4.5" fill="#34d399"/>
+  <circle cx="570" cy="563" r="4.5" fill="#34d399"/>
+  <circle cx="150" cy="280" r="4.5" fill="#34d399"/>
+
+  <!-- MODUŁ: PRZETWORNICA DC-DC 12V -> 5V -->
+  <g transform="translate(90, 95)">
+    <text x="60" y="-22" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">DC-DC 12V→5V</text>
+    <text x="60" y="-7" fill="#94a3b8" font-size="11" text-anchor="middle">Zam. LM7805</text>
+    <rect width="120" height="145" rx="6" fill="#262b34" stroke="#3f4756" stroke-width="2"/>
+    <rect x="25" y="55" width="38" height="38" rx="3" fill="#cbd5e1"/>
+    <rect x="68" y="55" width="32" height="38" rx="3" fill="#0f1115"/>
+    <text x="60" y="34" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">220</text>
+    <text x="28" y="132" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">IN</text>
+    <text x="60" y="132" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">GND</text>
+    <text x="92" y="132" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">EX</text>
+    <circle cx="28" cy="147" r="4.5" fill="#ef4444"/>
+    <circle cx="60" cy="147" r="4.5" fill="#34d399"/>
+    <circle cx="92" cy="147" r="4.5" fill="#f97316"/>
+  </g>
+
+  <!-- MODUŁ: XIAO ESP32-C5 -->
+  <g transform="translate(235, 110)">
+    <rect width="170" height="395" rx="12" fill="#232830" stroke="#3f4756" stroke-width="2.5"/>
+    <text x="85" y="185" fill="#e2e8f0" font-size="14" font-weight="700" text-anchor="middle">XIAO</text>
+    <text x="85" y="215" fill="#e2e8f0" font-size="14" font-weight="700" text-anchor="middle">ESP32-C5</text>
+    <!-- Lewa strona -->
+    <circle cx="0" cy="38" r="4.5" fill="#f97316"/><text x="14" y="42" fill="#f8fafc" font-size="12" font-weight="600">VBUS (5V)</text>
+    <circle cx="0" cy="92" r="4.5" fill="#34d399"/><text x="14" y="96" fill="#f8fafc" font-size="12" font-weight="600">GND</text>
+    <circle cx="0" cy="146" r="4.5" fill="#fb923c"/><text x="14" y="150" fill="#f8fafc" font-size="12" font-weight="600">3V3</text>
+    <circle cx="0" cy="200" r="4.5" fill="#64748b"/><text x="14" y="204" fill="#94a3b8" font-size="12">D10</text>
+    <circle cx="0" cy="254" r="4.5" fill="#64748b"/><text x="14" y="258" fill="#94a3b8" font-size="12">D9</text>
+    <circle cx="0" cy="308" r="4.5" fill="#64748b"/><text x="14" y="312" fill="#94a3b8" font-size="12">D8</text>
+    <circle cx="0" cy="362" r="4.5" fill="#64748b"/><text x="14" y="366" fill="#94a3b8" font-size="12">D7</text>
+    <!-- Prawa strona -->
+    <circle cx="170" cy="38" r="4.5" fill="#60a5fa"/><text x="156" y="42" fill="#f8fafc" font-size="12" font-weight="600" text-anchor="end">D0</text>
+    <circle cx="170" cy="92" r="4.5" fill="#a78bfa"/><text x="156" y="96" fill="#f8fafc" font-size="12" font-weight="600" text-anchor="end">D1</text>
+    <circle cx="170" cy="146" r="4.5" fill="#64748b"/><text x="156" y="150" fill="#94a3b8" font-size="12" text-anchor="end">D2</text>
+    <circle cx="170" cy="200" r="4.5" fill="#64748b"/><text x="156" y="204" fill="#94a3b8" font-size="12" text-anchor="end">D3</text>
+    <circle cx="170" cy="254" r="4.5" fill="#4ade80"/><text x="156" y="258" fill="#f8fafc" font-size="12" font-weight="600" text-anchor="end">D4</text>
+    <circle cx="170" cy="308" r="4.5" fill="#f472b6"/><text x="156" y="312" fill="#f8fafc" font-size="12" font-weight="600" text-anchor="end">D5</text>
+    <circle cx="170" cy="362" r="4.5" fill="#64748b"/><text x="156" y="366" fill="#94a3b8" font-size="12" text-anchor="end">D6</text>
+  </g>
+
+  <!-- MODUŁ: CAN 1 AUTO -->
+  <g transform="translate(615, 96)">
+    <rect width="235" height="180" rx="8" fill="#232830" stroke="#3f4756" stroke-width="2"/>
+    <text x="58" y="64" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">CAN 1 Auto</text>
+    <rect x="35" y="82" width="46" height="36" rx="3" fill="#cbd5e1"/><text x="58" y="104" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">1051</text>
+    <rect x="112" y="84" width="38" height="32" rx="3" fill="#38bdf8"/>
+    <text x="190" y="62" fill="#94a3b8" font-size="11" text-anchor="middle">CAN H</text><circle cx="190" cy="86" r="5" fill="#38bdf8"/>
+    <text x="190" y="142" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">CANL</text><circle cx="215" cy="149" r="5" fill="#38bdf8"/>
+    <!-- Dolne piny -->
+    <text x="27" y="164" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Vcc</text><circle cx="27" cy="180" r="4" fill="#fb923c"/>
+    <text x="59" y="164" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">GND</text><circle cx="59" cy="180" r="4" fill="#34d399"/>
+    <text x="91" y="164" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">RX</text><circle cx="91" cy="180" r="4" fill="#a78bfa"/>
+    <text x="123" y="164" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">TX</text><circle cx="123" cy="180" r="4" fill="#60a5fa"/>
+    <text x="155" y="164" fill="#94a3b8" font-size="11" text-anchor="middle">SLNT</text><circle cx="155" cy="180" r="4" fill="#64748b"/>
+    <text x="187" y="164" fill="#94a3b8" font-size="11" text-anchor="middle">CANH</text><circle cx="187" cy="180" r="4" fill="#38bdf8"/>
+  </g>
+
+  <!-- MODUŁ: CAN 2 ADAS -->
+  <g transform="translate(615, 316)">
+    <rect width="235" height="180" rx="8" fill="#232830" stroke="#3f4756" stroke-width="2"/>
+    <text x="58" y="64" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">CAN 2 ADAS</text>
+    <rect x="35" y="82" width="46" height="36" rx="3" fill="#cbd5e1"/><text x="58" y="104" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">1051</text>
+    <rect x="112" y="84" width="38" height="32" rx="3" fill="#38bdf8"/>
+    <text x="190" y="62" fill="#94a3b8" font-size="11" text-anchor="middle">CAN H</text><circle cx="190" cy="86" r="5" fill="#4ade80"/>
+    <text x="190" y="142" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">CANL</text><circle cx="215" cy="149" r="5" fill="#4ade80"/>
+    <!-- Dolne piny -->
+    <text x="27" y="164" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Vcc</text><circle cx="27" cy="180" r="4" fill="#fb923c"/>
+    <text x="59" y="164" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">GND</text><circle cx="59" cy="180" r="4" fill="#34d399"/>
+    <text x="91" y="164" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">RX</text><circle cx="91" cy="180" r="4" fill="#f472b6"/>
+    <text x="123" y="164" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">TX</text><circle cx="123" cy="180" r="4" fill="#4ade80"/>
+    <text x="155" y="164" fill="#94a3b8" font-size="11" text-anchor="middle">SLNT</text><circle cx="155" cy="180" r="4" fill="#64748b"/>
+    <text x="187" y="164" fill="#94a3b8" font-size="11" text-anchor="middle">CANH</text><circle cx="187" cy="180" r="4" fill="#4ade80"/>
+  </g>
+
+  <!-- ZŁĄCZE ŚRUBOWE GÓRNE (4-PIN: +12V, GND, CAN H, CAN L) -->
+  <g transform="translate(945, 16)">
+    <rect width="135" height="96" rx="6" fill="#232830" stroke="#64748b" stroke-width="2"/>
+    <text x="88" y="44" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">ZŁĄCZE</text>
+    <text x="88" y="59" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">ŚRUBOWE</text>
+    <text x="12" y="22" fill="#fca5a5" font-size="10" font-weight="700">+12V</text>
+    <text x="12" y="42" fill="#6ee7b7" font-size="10" font-weight="700">GND</text>
+    <text x="12" y="62" fill="#7dd3fc" font-size="10" font-weight="700">CAN H</text>
+    <text x="12" y="82" fill="#7dd3fc" font-size="10" font-weight="700">CAN L</text>
+    <circle cx="0" cy="18" r="4" fill="#ef4444"/>
+    <circle cx="0" cy="38" r="4" fill="#34d399"/>
+    <circle cx="0" cy="58" r="4" fill="#38bdf8"/>
+    <circle cx="0" cy="78" r="4" fill="#38bdf8"/>
+  </g>
+
+  <!-- ZŁĄCZE ŚRUBOWE DOLNE (4-PIN: CAN H, CAN L, GND, +12V) -->
+  <g transform="translate(945, 505)">
+    <rect width="135" height="96" rx="6" fill="#232830" stroke="#64748b" stroke-width="2"/>
+    <text x="88" y="44" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">ZŁĄCZE</text>
+    <text x="88" y="59" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">ŚRUBOWE</text>
+    <text x="12" y="22" fill="#86efac" font-size="10" font-weight="700">CAN H</text>
+    <text x="12" y="42" fill="#86efac" font-size="10" font-weight="700">CAN L</text>
+    <text x="12" y="62" fill="#6ee7b7" font-size="10" font-weight="700">GND</text>
+    <text x="12" y="82" fill="#fca5a5" font-size="10" font-weight="700">+12V</text>
+    <circle cx="0" cy="18" r="4" fill="#4ade80"/>
+    <circle cx="0" cy="38" r="4" fill="#4ade80"/>
+    <circle cx="0" cy="58" r="4" fill="#34d399"/>
+    <circle cx="0" cy="78" r="4" fill="#ef4444"/>
+  </g>
+</svg>
+</div>
+
+<div class="tip" id="tip"><b>Aktywny widok:</b> Wszystkie sieci — kliknij przycisk powyżej lub dowolny przewód na schemacie, aby podświetlić połączenie.</div>
+
+<script>
+const btns = document.querySelectorAll('#btns button');
+const wires = document.querySelectorAll('.w');
+const tip = document.getElementById('tip');
+function show(n, txt) {
+  btns.forEach(b => b.classList.toggle('active', b.dataset.n === n));
+  wires.forEach(w => {
+    w.classList.toggle('dim', n !== 'ALL' && w.dataset.n !== n);
+    w.classList.toggle('hi', n !== 'ALL' && w.dataset.n === n);
+  });
+  if (txt) tip.innerHTML = '<b>Wybrana ścieżka:</b> ' + txt;
+  else if (n === 'ALL') tip.innerHTML = '<b>Aktywny widok:</b> Wszystkie sieci — kliknij przycisk lub przewód.';
+  else {
+    const el = document.querySelector(`.w[data-n="${n}"]`);
+    tip.innerHTML = '<b>Wybrana sieć:</b> ' + (el ? el.dataset.t : n);
+  }
+}
+btns.forEach(b => b.onclick = () => show(b.dataset.n));
+wires.forEach(w => w.onclick = () => show(w.dataset.n, w.dataset.t));
+</script>
+</body>
+</html>

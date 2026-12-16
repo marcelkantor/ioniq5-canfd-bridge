@@ -52,7 +52,8 @@ z **zapisu telemetrii na flash**. Dlatego flash‑log został usunięty, a 2.8.0
 
 8 MB PSRAM używane na logi CAN (`heap_caps_malloc(..., MALLOC_CAP_SPIRAM)`).
 
-Schemat połączeń (DC-DC 12V→5V, transceivery 1051, terminacje 120 Ω): [`docs/wiring.png`](docs/wiring.png) —
+Schemat połączeń (DC-DC 12V→5V, moduły 1051 „CAN Pal", terminacje 120 Ω): [`docs/wiring.svg`](docs/wiring.svg) /
+[`docs/wiring.png`](docs/wiring.png), wersja interaktywna: [`docs/schemat.html`](docs/schemat.html) —
 opis w [README.md](README.md#schemat-połączeń).
 
 **Antena:** płytka ma złącze **U.FL** (zewnętrzna antena — jest w zestawie). Puste/zle wpięte złącze

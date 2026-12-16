@@ -53,7 +53,8 @@ the proven baseline.
 
 8 MB PSRAM is used for CAN logs (`heap_caps_malloc(..., MALLOC_CAP_SPIRAM)`).
 
-Wiring diagram (DC-DC 12V→5V, 1051 transceivers, 120 Ω termination): [`docs/wiring.png`](docs/wiring.png) —
+Wiring diagram (DC-DC 12V→5V, 1051 "CAN Pal" modules, 120 Ω termination): [`docs/wiring.svg`](docs/wiring.svg) /
+[`docs/wiring.png`](docs/wiring.png), interactive version: [`docs/schemat.html`](docs/schemat.html) —
 description in [README_EN.md](README_EN.md#wiring-diagram).
 
 **Antenna:** the board has a **U.FL** connector (external antenna included). Empty/loose connector

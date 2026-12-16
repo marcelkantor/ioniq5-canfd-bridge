@@ -31,7 +31,7 @@ MFC camera specification: **[docs/Hyundai_99211-GI010_CANFD_specification.md](do
 ## Hardware
 
 * **Seeed Studio XIAO ESP32-C5** (ESP32-C5, RISC-V @ 240 MHz, 8 MB flash, 8 MB PSRAM, Wi-Fi 6),
-* 2 × CAN-FD transceivers **1051** (TJA1051, 5 V powered) — one per bus channel.
+* 2 × CAN-FD transceiver module **CAN Pal (1051)** — one per bus channel.
 
 | function | XIAO GPIO | board pin |
 |---|---|---|
@@ -47,31 +47,34 @@ from 12 V via USB, use a good 5 V source (the ESP draws ~350 mA peaks).
 
 ## Wiring diagram
 
-![Wiring diagram](docs/wiring.png)
+Static image: [docs/wiring.svg](docs/wiring.svg) (SVG) / [docs/wiring.png](docs/wiring.png) (PNG).
+**Interactive** version (click a net/wire to highlight): [docs/schemat.html](docs/schemat.html) —
+open it locally in a browser or via GitHub Pages:
+`https://marcelkantor.github.io/ioniq5-canfd-bridge/schemat.html`.
+
+![Wiring diagram](docs/wiring.svg)
 
 | connection | details |
 |---|---|
-| power | **+12 V** (car) → **DC-DC 12 V→5 V** module (IN/GND; replaces the LM7805), 5 V output → **VBUS (5 V)** of the XIAO **and Vcc of both transceiver modules** |
-| ground | common GND: car GND, DC-DC GND, **XIAO GND**, CAN1 GND, CAN2 GND |
-| **CAN1** ("AutoL" bus) | **TX ← D0 (GPIO1)**, **RX → D1 (GPIO0)** |
-| **CAN2** ("ADAS" bus) | **TX ← D4 (GPIO23)**, **RX → D5 (GPIO24)** |
-| XIAO 3V3 | unused |
-| termination | **120 Ω** jumper on each module (H ON/OFF), CANH/CANL to the car bus |
+| 12 V power | **+12 V** (car) → **IN** of the DC-DC 12 V→5 V module **and** to the top screw terminal ("Auto" bus) and the bottom one (+12 V to the ADAS camera) |
+| 5 V | **EX** output of the DC-DC → **VBUS (5 V)** of the XIAO |
+| 3V3 | XIAO **3V3** → **Vcc of both CAN Pal modules** (1051) |
+| ground | common GND: car GND, DC-DC, **XIAO GND**, both CAN modules, both screw terminals |
+| **CAN1** ("Auto") | **TX ← D0 (GPIO1)**, **RX → D1 (GPIO0)** |
+| **CAN2** ("ADAS") | **TX ← D4 (GPIO23)**, **RX → D5 (GPIO24)** |
+| buses | CAN H / CAN L → top terminal (Auto) and bottom terminal (ADAS camera), **120 Ω** termination on each module (SLNT) |
 
 ```
- +12V ──► DC-DC 12V→5V ──► 5V ──┬──► XIAO VBUS (5V)
- (car)      IN / GND             ├──► CAN1 Vcc
-                                 └──► CAN2 Vcc
+ +12V ──┬─► DC-DC 12V→5V ──► 5V ──► XIAO VBUS (5V)
+ (car)  └─► top terminal (Auto) and bottom (ADAS) +12V
+ XIAO 3V3 ──► Vcc of CAN1 and CAN2
  GND (car) ──┬── XIAO GND ──┬── CAN1 GND
              └── DC-DC GND  └── CAN2 GND
 
- XIAO ESP32-C5          CAN1 transceiver          CAN2 transceiver
+ XIAO ESP32-C5          CAN1 (Auto)               CAN2 (ADAS)
    D0 (GPIO1) ── TX ──► TX                            TX ◄── D4 (GPIO23)
    D1 (GPIO0) ◄── RX ── RX                            RX ──► D5 (GPIO24)
 ```
-
-The transceivers on the diagram are **1051** modules (TJA1051, 5 V powered) with a 120 Ω termination
-jumper.
 
 ## Features (version 2.8.0)
 
