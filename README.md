@@ -17,7 +17,7 @@ w obie strony i przy okazji:
 
 * podmienia **moment kierownicy** w ramce `0x0EA` (MDPS) — żeby kamera LFA widziała "ręce na
   kierownicy" (spoofing — podstawienie fałszywej wartości momentu),
-* po postoju **wstrzykuje RES+** do `0x1CF` (CRUISE_BUTTONS), gdy poprzednik zaczyna odjeżdżać —
+* w korku po postoju **wstrzykuje RES+** do `0x1CF` (CRUISE_BUTTONS), gdy poprzednik zaczyna odjeżdżać —
   auto wznawia jazdę bez naciskania przycisku na kierownicy,
 * udostępnia **web UI** przez Wi-Fi (AP 2.4 GHz) do strojenia i podglądu,
 * rejestruje **telemetrię 1 Hz** w pamięci RAM (600 próbek ≈ 10 min) z eksportem CSV.
