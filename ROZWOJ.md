@@ -52,6 +52,9 @@ z **zapisu telemetrii na flash**. Dlatego flash‑log został usunięty, a 2.8.0
 
 8 MB PSRAM używane na logi CAN (`heap_caps_malloc(..., MALLOC_CAP_SPIRAM)`).
 
+Schemat połączeń (DC-DC 12V→5V, transceivery 1051, terminacje 120 Ω): [`docs/wiring.png`](docs/wiring.png) —
+opis w [README.md](README.md#schemat-połączeń).
+
 **Antena:** płytka ma złącze **U.FL** (zewnętrzna antena — jest w zestawie). Puste/zle wpięte złącze
 = słaby AP = „przeglądarka gubi połączenie" niezależnie od resetów. Warto sprawdzić.
 

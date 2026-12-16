@@ -16,7 +16,7 @@ Mostek wpięty w magistralę CAN-FD samochodu (między kamerą MFC a resztą aut
 w obie strony i przy okazji:
 
 * podmienia **moment kierownicy** w ramce `0x0EA` (MDPS) — żeby kamera LFA widziała "ręce na
-  kierownicy" (spośrodowanie),
+  kierownicy" (spoofing — podstawienie fałszywej wartości momentu),
 * po postoju **wstrzykuje RES+** do `0x1CF` (CRUISE_BUTTONS), gdy poprzednik zaczyna odjeżdżać —
   auto wznawia jazdę bez naciskania przycisku na kierownicy,
 * udostępnia **web UI** przez Wi-Fi (AP 2.4 GHz) do strojenia i podglądu,
@@ -29,7 +29,7 @@ specyfikacja kamery MFC: **[docs/Hyundai_99211-GI010_CANFD_specyfikacja.md](docs
 ## Sprzęt
 
 * **Seeed Studio XIAO ESP32-C5** (ESP32-C5, RISC-V @ 240 MHz, 8 MB flash, 8 MB PSRAM, Wi-Fi 6),
-* 2 × transceiver CAN-FD (3.3 V logika) — jeden na każdy kanał magistrali.
+* 2 × transceiver CAN-FD **1051** (TJA1051, zasilane 5 V) — jeden na każdy kanał magistrali.
 
 | funkcja | GPIO XIAO | pin płytki |
 |---|---|---|
@@ -39,7 +39,33 @@ specyfikacja kamery MFC: **[docs/Hyundai_99211-GI010_CANFD_specyfikacja.md](docs
 | USB | 13 / 14 | Type-C |
 | JTAG | 2–5 | pady (nie używać) |
 
-Uwagi: złącze **U.FL** (zewnętrzna antena) powinno być wpięte. Płytka ma ładowarkę LiPo
+## Schemat połączeń
+
+![Schemat połączeń mostka](docs/wiring.png)
+
+| połączenie | szczegóły |
+|---|---|
+| zasilanie | **+12 V** (auto) → moduł **DC-DC 12 V→5 V** (IN/GND; w miejsce LM7805), wyjście 5 V → **VBUS (5 V)** XIAO **oraz Vcc obu modułów transceiverów** |
+| masa | GND wspólne: GND auta, GND DC-DC, **GND XIAO**, GND CAN1, GND CAN2 |
+| **CAN1** (magistrala „AutoL") | **TX ← D0 (GPIO1)**, **RX → D1 (GPIO0)** |
+| **CAN2** (magistrala „ADAS") | **TX ← D4 (GPIO23)**, **RX → D5 (GPIO24)** |
+| 3V3 XIAO | nieużywane |
+| terminacja | zworka **120 Ω** na każdym module (H ON/OFF), CANH/CANL do magistrły auta |
+
+```
+ +12V ──► DC-DC 12V→5V ──► 5V ──┬──► XIAO VBUS (5V)
+ (auto)    IN / GND              ├──► CAN1 Vcc
+                                 └──► CAN2 Vcc
+ GND (auto) ──┬── XIAO GND ──┬── CAN1 GND
+              └── DC-DC GND  └── CAN2 GND
+
+ XIAO ESP32-C5          CAN1 transceiver          CAN2 transceiver
+   D0 (GPIO1) ── TX ──► TX                            TX ◄── D4 (GPIO23)
+   D1 (GPIO0) ◄── RX ── RX                            RX ──► D5 (GPIO24)
+```
+
+Transceivery na schemacie to moduły **1051** (TJA1051, zasilane 5 V) z jumperem terminacji 120 Ω.
+Uwaga: złącze **U.FL** (zewnętrzna antena) powinno być wpięte. Płytka ma ładowarkę LiPo
 (SGM40567) — **nie zasilać przez pin 3V3_OUT** (to wyjście). Przy zasilaniu z 12 V przez USB
 używać sprawnego źródła 5 V (ESP pobiera w piku ~350 mA).
 
