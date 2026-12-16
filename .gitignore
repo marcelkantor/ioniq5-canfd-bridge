@@ -1,0 +1,16 @@
+# ESP-IDF build output
+build/
+managed_components/
+dependencies.lock
+
+# generated/opaque sdkconfig (sdkconfig.defaults is the source of truth)
+sdkconfig
+sdkconfig.old
+
+# local tooling
+.vscode/
+.idea/
+*.bin
+*.elf
+*.map
+*.log
