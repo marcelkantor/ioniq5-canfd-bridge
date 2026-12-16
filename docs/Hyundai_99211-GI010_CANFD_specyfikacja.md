@@ -1,5 +1,7 @@
 # Hyundai 99211-GI010 (MFC / FR_CMR) — specyfikacja komunikacji CAN FD
 
+*English: [Hyundai_99211-GI010_CANFD_specification.md](Hyundai_99211-GI010_CANFD_specification.md) · README: [README.md](../README.md) / [README_EN.md](../README_EN.md)*
+
 > Moduł: **Front View Camera / Multi-Function Camera (MFC)**, system Hyundai **`FR_CMR`**
 > Numer części: **99211-GI010** (zastępowany przez 99211-GI020 w MY2024)
 > Auto: Hyundai Ioniq 5 (NE1) 2021–2024 (także Kia EV6/GV60 — ta sama architektura CAN FD)

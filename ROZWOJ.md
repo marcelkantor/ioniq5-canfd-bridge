@@ -1,5 +1,7 @@
 # Ioniq 5 — mostek CAN-FD na ESP32‑C5: podsumowanie rozwoju
 
+*English: [ROZWOJ_EN.md](ROZWOJ_EN.md) · README: [README.md](README.md) / [README_EN.md](README_EN.md) · Audyt: [AUDYT.md](AUDYT.md) / [AUDIT_EN.md](AUDIT_EN.md)*
+
 **Stan na:** 2026‑12‑16
 **Wersja stabilna:** **2.8.0** (po rollbacku z 2.7.x)
 **Katalog projektu:** `C:\Users\marce\Downloads\ioniq5\esp32\v2.3open`

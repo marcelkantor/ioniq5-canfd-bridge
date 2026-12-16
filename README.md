@@ -1,5 +1,7 @@
 # Ioniq 5 CAN-FD Bridge (ESP32-C5)
 
+*English: [README_EN.md](README_EN.md) · Podsumowanie rozwoju: [ROZWOJ.md](ROZWOJ.md) · Audyt: [AUDYT.md](AUDYT.md) · Specyfikacja kamery: [docs/Hyundai_99211-GI010_CANFD_specyfikacja.md](docs/Hyundai_99211-GI010_CANFD_specyfikacja.md)*
+
 **English summary:** A transparent dual-channel CAN-FD bridge built on a Seeed Studio XIAO
 ESP32-C5 for a Hyundai Ioniq 5 (NE1, pre-facelift). It attempts to satisfy the LFA hands-on
 detection by modifying the steering torque value in the MDPS frame (`0x0EA`), and implements

@@ -1,5 +1,7 @@
 # Audyt projektu — mostek CAN-FD na ESP32-C5 (`ioniq5_canfd_bridge`, katalog „v2.3open”)
 
+*English: [AUDIT_EN.md](AUDIT_EN.md) · README: [README.md](README.md) / [README_EN.md](README_EN.md) · Rozwój: [ROZWOJ.md](ROZWOJ.md) / [ROZWOJ_EN.md](ROZWOJ_EN.md)*
+
 **Data audytu:** 2026-12-05
 **Audytowany kod:** `CMakeLists.txt`, `main/CMakeLists.txt`, `main/main.c`, `main/bridge_web_ota.c`,
 `main/bridge_web_ota.h`, `main/hyundai_canfd_mdps.c`, `main/hyundai_canfd_mdps.h`,
