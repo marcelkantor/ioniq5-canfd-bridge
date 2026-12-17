@@ -76,6 +76,13 @@ open it locally in a browser or via GitHub Pages:
    D1 (GPIO0) ◄── RX ── RX                            RX ──► D5 (GPIO24)
 ```
 
+## Safety (design) — relay bypass
+
+Fail-safe layer: 2 × DPDT (4 changeover contacts) join the car CAN H/L with the camera and
+disconnect the CAN Pal modules when the bridge is dead; the coil is driven by `bridge_en` AND a
+watchdog (TPS3823). Description, schematic and 50×70 mm board plan:
+**[docs/SAFETY_EN.md](docs/SAFETY_EN.md)**.
+
 ## Features (version 2.8.0)
 
 ### Torque spoofing (`0x0EA`, MDPS)

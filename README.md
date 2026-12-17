@@ -74,6 +74,12 @@ Uwaga: złącze **U.FL** (zewnętrzna antena) powinno być wpięte. Płytka ma �
 (SGM40567) — **nie zasilać przez pin 3V3_OUT** (to wyjście). Przy zasilaniu z 12 V przez USB
 używać sprawnego źródła 5 V (ESP pobiera w piku ~350 mA).
 
+## Bezpieczeństwo (projekt) — bypass przekaźnikowy
+
+Warstwa fail-safe: 2 × DPDT (4 styki przełączne) zwierają CAN H/L auta z kamerą i odcinają
+moduły CAN Pal, gdy mostek nie żyje; cewka sterowana przez `bridge_en` AND watchdog (TPS3823).
+Opis, schemat i plan płytki 50×70 mm: **[docs/BEZPIECZENSTWO.md](docs/BEZPIECZENSTWO.md)**.
+
 ## Funkcje (wersja 2.8.0)
 
 ### Spoof momentu (`0x0EA`, MDPS)
